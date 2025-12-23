@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <style>
+        body {
+            font-family: arial, sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+        .card {
+            background: #fff;
+            width: 360px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0,.1);
+        }
+        .row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: #fff;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .total {
+            margin-top: 15px;
+            background: #0f172a;
+            color: #22c55e;
+            padding: 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="card" x-data="{ servicos: [], nome: '', valor: 0, 
+    adicionar() { 
+        if (this.nome !== '' && this.valor > 0) { 
+            this.servicos.push({
+                nome: this.nome,
+            valor: this.valor
+        })
+        this.nome = ''
+        this.valor = 0}
+    },
+
+    get total() {
+        return this.servicos.reduce((soma, item) => soma + item.valor, 0)
+    }}">
+    <h3>$ Orçamento #001</h3>
+    <div class="row">
+        <input type="text" placeholder="serviço" x-model="nome">
+        <input type="number" placeholder="Valor" x-model.number="valor">
+    </div>
+    <button @click ="adicionar()">Adicionar</button>
+    <ul>
+        <template x-for="item in servicos" : key="item.nome">
+            <li>
+                <span x-text="item.nome"></span>
+                <span x-text="`R$ ${item.valor}`"></span>
+            </li>
+        </template> 
+    </ul>
+    <div class="total">
+        <span>TOTAL</span>
+        <span x-text="`R$ ${total}`"></span>
+    </div>
+</div>
+</body>
+</html>
